@@ -34,15 +34,48 @@
     el.innerHTML = rows.length ? rows.join("") : '<li class="empty">' + emptyText + "</li>";
   }
 
-  load("notes").then(function (items) {
-    items.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
-    fill($("notes"), items.map(function (it) {
-      var f = safeUrl(it.file);
-      return '<li><a class="row t-notes" href="' + esc(f) + '" target="_blank" rel="noopener">' +
-        '<span class="row-title">' + esc(it.title) + "</span>" +
-        '<span class="row-meta">' + esc(fmtDate(it.date)) + "</span></a></li>";
-    }), "Δεν υπάρχουν ακόμα σημειώσεις.");
+  // Σημειώσεις: δύο φάκελοι, Α' κύκλος (a) και Β' κύκλος (b)
+  ["a", "b"].forEach(function (k) {
+    load("notes-" + k).then(function (items) {
+      items.sort(function (x, y) { return String(y.date || "").localeCompare(String(x.date || "")); });
+      $("count-" + k).textContent = items.length === 1 ? "1 αρχείο" : items.length + " αρχεία";
+      fill($("notes-" + k), items.map(function (it) {
+        return '<li><a class="row t-notes" href="' + esc(safeUrl(it.file)) + '" target="_blank" rel="noopener">' +
+          '<span class="row-title">' + esc(it.title) + "</span>" +
+          '<span class="row-meta">' + esc(fmtDate(it.date)) + "</span></a></li>";
+      }), "Δεν υπάρχουν ακόμα σημειώσεις.");
+    });
   });
+
+  // Ο φάκελος που είναι ανοιχτός φαίνεται και στη διεύθυνση (#a-kyklos / #b-kyklos),
+  // ώστε η καθηγήτρια να στέλνει σε κάθε τμήμα το δικό του link.
+  function openFolder(k, fromHash) {
+    ["a", "b"].forEach(function (x) {
+      var on = x === k;
+      $("tab-" + x).setAttribute("aria-selected", String(on));
+      $("notes-" + x).hidden = !on;
+    });
+    $("folder-hint").hidden = !!k;
+    if (!fromHash) {
+      try { history.replaceState(null, "", k ? "#" + k + "-kyklos" : location.pathname + location.search); } catch (e) {}
+    }
+  }
+  document.querySelectorAll(".folder").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.dataset.folder;
+      openFolder(btn.getAttribute("aria-selected") === "true" ? null : k);
+    });
+  });
+  function fromHash() {
+    var m = location.hash.match(/^#([ab])-kyklos$/);
+    if (m) {
+      openFolder(m[1], true);
+      var sec = $("simeioseis");
+      if (sec.scrollIntoView) sec.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 
   load("videos").then(function (items) {
     fill($("videos"), items.map(function (it) {

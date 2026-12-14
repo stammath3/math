@@ -14,13 +14,28 @@ collections:
   - name: notes
     label: "Σημειώσεις"
     files:
-      - name: notes
-        label: "Σημειώσεις"
-        file: content/notes.json
+      - name: notes-a
+        label: "Α' κύκλος"
+        file: content/notes-a.json
         format: json
         fields:
           - name: items
-            label: "Σημειώσεις"
+            label: "Σημειώσεις Α' κύκλος"
+            label_singular: "σημειώσεις"
+            widget: list
+            add_to_top: true
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields:
+              - { name: title, label: "Τίτλος", widget: string }
+              - { name: date, label: "Ημερομηνία", widget: datetime, time_format: false, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY" }
+              - { name: file, label: "Αρχείο (PDF, Word, φωτογραφία)", widget: file }
+      - name: notes-b
+        label: "Β' κύκλος"
+        file: content/notes-b.json
+        format: json
+        fields:
+          - name: items
+            label: "Σημειώσεις Β' κύκλος"
             label_singular: "σημειώσεις"
             widget: list
             add_to_top: true

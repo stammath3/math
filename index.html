@@ -29,7 +29,21 @@
   <main class="wrap">
     <section class="section" id="simeioseis">
       <h2><span class="dot t-notes"></span>Σημειώσεις</h2>
-      <ul class="list" id="notes"></ul>
+      <div class="folders" role="tablist" aria-label="Κύκλος">
+        <button class="folder t-notes" role="tab" id="tab-a" data-folder="a" aria-controls="notes-a" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+          <span class="folder-name">Α' κύκλος</span>
+          <span class="folder-count" id="count-a"></span>
+        </button>
+        <button class="folder t-notes" role="tab" id="tab-b" data-folder="b" aria-controls="notes-b" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+          <span class="folder-name">Β' κύκλος</span>
+          <span class="folder-count" id="count-b"></span>
+        </button>
+      </div>
+      <ul class="list" id="notes-a" role="tabpanel" aria-labelledby="tab-a" hidden></ul>
+      <ul class="list" id="notes-b" role="tabpanel" aria-labelledby="tab-b" hidden></ul>
+      <p class="empty" id="folder-hint">Διάλεξε τον κύκλο σου για να δεις τις σημειώσεις.</p>
     </section>
 
     <section class="section" id="vinteo">
